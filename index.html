@@ -4,8 +4,95 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dear Yesterday.</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Javascript -->
+    <script src="script.js" defer></script>
 </head>
 <body>
     
+    <!-- Section 01 : HERO -->
+    <section class="hero" id="home">
+
+        <!-- Background -->
+         <div class="hero-background"></div>
+         <div class="hero-overlay"></div>
+         <div class="hero-bottom-fade"></div>
+
+        <!-- NAVBAR -->
+        <header class="navbar">
+            <!-- Logo -->
+            <a href="#home" class="logo">
+                <span class="logo-icon"></span>
+                <span>Dear Yesterday</span>
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle Navigation"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links" id="navLinks">
+                <a href="#story">Our Story</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#experiences">Experiences</a>
+            </nav>
+
+            <!-- Navbar Actions -->
+            <div class="nav-actions">
+                <button class="music-button" id="musicButton"
+                        aria-label="Play background music"
+                        aria-pressed="false">
+                    <span id="musicIcon">♫</span>
+                    <span id="musicText">Music Off</span>
+                </button>
+
+                <a href="login.html" class="nav-cta">
+                    Begin Your Journey <span>→</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <span class="hero-label">
+                PLACE FOR YOUR MEMORIES
+            </span>
+
+            <h1>Dear Yesterday ,</h1>
+            <h2>Remeber when life happened ?</h2>
+
+            <p class="hero-description">
+                A little space to collect the moments, people and
+                experiences that made you who you are.
+            </p>
+
+            <a href="login.html" class="hero-cta">
+                Begin Your Journey <span>↓</span>
+            </a>
+
+            <a href="#story" class="scroll-hint">
+                Scroll Slowly , There's a story waiting below.
+                <span class="scroll-line"></span>
+            </a>
+        </div>
+
+        <!-- background Music -->
+        <audio src="assests/Music/Peacefull-andriig.mp3" id="backgroundMusic" autoplay loop></audio>
+    </section>
+
 </body>
 </html>
