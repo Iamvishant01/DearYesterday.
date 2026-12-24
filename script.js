@@ -62,6 +62,25 @@ const musicIcon = document.getElementById("musicIcon");
 const musicText = document.getElementById("musicText");
 
 const backgroundMusic = document.getElementById("backgroundMusic");
+const musicFadeDuration = 2500;
+let musicFadeFrame = null;
+
+function fadeInBackgroundMusic() {
+    const startedAt = performance.now();
+
+    function updateVolume(timestamp) {
+        const progress = Math.min((timestamp - startedAt) / musicFadeDuration, 1);
+        backgroundMusic.volume = progress;
+
+        if (progress < 1 && !backgroundMusic.paused) {
+            musicFadeFrame = requestAnimationFrame(updateVolume);
+        } else {
+            musicFadeFrame = null;
+        }
+    }
+
+    musicFadeFrame = requestAnimationFrame(updateVolume);
+}
 
 function updateMusicButton(isPlaying, text) {
     musicButton.classList.toggle("active", isPlaying);
@@ -76,7 +95,14 @@ function updateMusicButton(isPlaying, text) {
 
 async function playBackgroundMusic() {
     try {
+        if (musicFadeFrame !== null) {
+            cancelAnimationFrame(musicFadeFrame);
+            musicFadeFrame = null;
+        }
+
+        backgroundMusic.volume = 0;
         await backgroundMusic.play();
+        fadeInBackgroundMusic();
         updateMusicButton(true);
     } catch (error) {
         const autoplayBlocked = error.name === "NotAllowedError";
@@ -92,6 +118,11 @@ musicButton.addEventListener("click", async () => {
     if (backgroundMusic.paused) {
         await playBackgroundMusic();
         return;
+    }
+
+    if (musicFadeFrame !== null) {
+        cancelAnimationFrame(musicFadeFrame);
+        musicFadeFrame = null;
     }
 
     backgroundMusic.pause();
