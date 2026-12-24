@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f1">
+
+  <title>Dear Yesterday | Login</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="login.css">
+  <script src="login.js" defer></script>
+</head>
+
+<body>
+
+<main class="page">
+
+  <!-- LEFT STORY SECTION -->
+  <section class="story">
+
+    <a href="../../index.html" class="brand-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/>
+        <path d="M9 4v13.5M15 6.5V20"/>
+      </svg>
+      Dear Yesterday
+    </a>
+
+    <button class="sound-button" id="soundButton" type="button" aria-label="Toggle ambient sound">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 3v12.2a3.6 3.6 0 1 0 2 3.2V8h5V3z"/>
+      </svg>
+    </button>
+
+    <!-- MEMORY PHOTO FRAMES -->
+    <div class="memories">
+
+      <article class="memory">
+        <span class="tape"></span>
+        <img
+          src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=650&q=85"
+          alt="Golden summer morning">
+        <p>Summer 2012</p>
+      </article>
+
+      <article class="memory">
+        <span class="tape"></span>
+        <img
+          src="https://images.unsplash.com/photo-1516979187457-637abb4f9353?auto=format&fit=crop&w=650&q=85"
+          alt="Open journal and pages">
+        <p>Pages of yesterday</p>
+      </article>
+
+      <article class="memory">
+        <span class="tape"></span>
+        <img
+          src="https://images.unsplash.com/photo-1449247709967-d4461a6a6103?auto=format&fit=crop&w=650&q=85"
+          alt="Quiet afternoon">
+        <p>Quiet afternoons</p>
+      </article>
+
+    </div>
+
+    <span class="tiny-dot"></span>
+
+    <!-- BOTTOM STORY CARD -->
+    <div class="story-copy">
+      <p class="eyebrow">Dear Yesterday,</p>
+
+      <h1>
+        Every little<br>
+        moment deserves<br>
+        to be remembered.
+      </h1>
+
+      <p class="subline">
+        Your memories, your journey, your story.
+      </p>
+    </div>
+
+  </section>
+
+
+  <!-- RIGHT LOGIN SECTION -->
+  <section class="auth-side">
+
+    <div class="auth-card" id="authCard">
+
+      <div class="book-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M3 5.5c3.2-.9 6.2-.3 9 1.8v12c-2.8-2.1-5.8-2.7-9-1.8z"/>
+          <path d="M21 5.5c-3.2-.9-6.2-.3-9 1.8v12c2.8-2.1 5.8-2.7 9-1.8z"/>
+          <path d="M7 9c1.1 0 2 .2 2.8.7M17 9c-1.1 0-2 .2-2.8.7"/>
+        </svg>
+      </div>
+
+      <h2 class="auth-title">Dear Yesterday</h2>
+
+      <p class="welcome">
+        Welcome to your little world.
+      </p>
+
+      <!-- LOGIN / SIGNUP TABS -->
+      <div class="tabs" role="tablist">
+
+        <button class="tab active" id="loginTab" type="button" role="tab" aria-selected="true">
+          Log In
+        </button>
+
+        <button class="tab" id="signupTab" type="button" role="tab" aria-selected="false">
+          Sign Up
+        </button>
+
+      </div>
+
+      <!-- FORM -->
+      <form id="authForm" novalidate>
+
+        <!-- NAME -->
+        <div class="field extra-name">
+          <label for="fullName">Your name</label>
+
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="8" r="3.5"/>
+              <path d="M5 20c.7-3.5 3.1-5.2 7-5.2s6.3 1.7 7 5.2"/>
+            </svg>
+
+            <input id="fullName" type="text" placeholder="What should we call you?" autocomplete="name">
+          </div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="field">
+          <label for="email">Email address</label>
+
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="3" y="5" width="18" height="14" rx="1.5"/>
+              <path d="m4 7 8 6 8-6"/>
+            </svg>
+
+            <input
+              id="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required>
+          </div>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="field">
+          <label for="password">Password</label>
+
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="5" y="10" width="14" height="11" rx="2"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+            </svg>
+
+            <input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+              minlength="6">
+
+            <button class="reveal-password" id="togglePassword" type="button" aria-label="Show password">
+              <svg id="eyeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6z"/>
+                <circle cx="12" cy="12" r="2.6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- OPTIONS -->
+        <div class="options">
+
+          <label class="remember">
+            <input type="checkbox" id="remember">
+            Remember me
+          </label>
+
+          <a href="#" class="forgot" id="forgotLink">
+            Forgot password?
+          </a>
+
+        </div>
+
+        <!-- LOGIN BUTTON -->
+        <button class="primary" id="submitButton" type="submit">
+          Enter My World
+        </button>
+
+        <div class="or">OR</div>
+
+        <!-- GOOGLE BUTTON -->
+        <button class="google" id="googleButton" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="9" r="3"/>
+            <path d="M6.5 18c.8-2.2 2.6-3.3 5.5-3.3s4.7 1.1 5.5 3.3"/>
+          </svg>
+
+          Continue with Google
+        </button>
+
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+      </form>
+
+      <!-- BOTTOM LINK -->
+      <p class="signup-note" id="signupNote">
+        New here?
+        <a href="#" id="createAccount">Create an account.</a>
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+</body>
+</html>
